@@ -226,11 +226,11 @@
         function handleSearch() {
             const searchTerm = document.getElementById('search-box').value.toLowerCase().trim();
             const filtered = allData.filter(item => {
-                let matchesCategory = (currentCategory === 'ទាំងអស់ 全部') ? true : 
-                                     (currentCategory === 'ទំនិញថ្មី 新货') ? (item.newStock === '1') : 
-                                     (item.category === currentCategory);
-                const matchesSearch = (item.name.toLowerCase().includes(searchTerm) || item.code.toLowerCase().includes(searchTerm));
-                return matchesCategory && matchesSearch;
+                // តម្រងលាក់ប្រភេទដែលមិនចង់បានជាដាច់ខាត
+                if (HIDDEN_CATEGORIES.includes(item.category)) return false;
+                
+                let matchesCategory = (currentCategory === 'ទាំងអស់ 全部') ? true : (currentCategory === 'ទំនិញថ្មី 新货') ? (item.newStock === '1') : (item.category === currentCategory);
+                return matchesCategory && (item.name.toLowerCase().includes(searchTerm) || item.code.toLowerCase().includes(searchTerm));
             });
             renderProductList(filtered);
         }
