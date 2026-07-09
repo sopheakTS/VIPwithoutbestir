@@ -50,6 +50,10 @@
         let allData = [];
         let currentCategory = 'ទាំងអស់ 全部';
 
+        function openContactModal() {
+            window.open('https://t.me/DadingShop', '_blank');
+        }
+
         async function fetchSheetData() {
             try {
                 const response = await fetch(CSV_URL);
